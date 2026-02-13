@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      font-family: Arial, sans-serif;
+      overflow:hidden;
+    }
+    .card{
+      background: rgba(255,255,255,0.85);
+      padding: 30px 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align:center;
+      width: min(520px, 90vw);
+    }
+    h1{ margin: 0 0 10px; font-size: 34px; }
+    p{ margin: 8px 0 18px; font-size: 18px; }
+    .buttons{
+      margin-top: 12px;
+      position: relative;
+      height: 90px;
+    }
+    button{
+      border:none;
+      padding: 14px 22px;
+      font-size: 18px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: transform .15s ease, width .15s ease;
+      user-select:none;
+    }
+    #yes{
+      background:#ff4d6d;
+      color:white;
+      font-weight:700;
+      box-shadow: 0 8px 18px rgba(255,77,109,0.35);
+      margin-right: 12px;
+    }
+    #no{
+      background:#2f2f2f;
+      color:white;
+      position:absolute;
+      left: 62%;
+      top: 10px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+    .hint{
+      min-height: 26px;
+      font-weight: 700;
+      color:#b1002a;
+      font-size: 18px;
+    }
+    .success{
+      font-size: 22px;
+      font-weight: 800;
+      color:#b1002a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Elene 💘</h1>
+    <p>Will you be my Valentine?</p>
+    <div class="hint" id="hint"></div>
+
+    <div class="buttons">
+      <button id="yes">Yes 💞</button>
+      <button id="no">No 🙃</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const hint = document.getElementById("hint");
+    const result = document.getElementById("result");
+
+    const messages = [
+      "გთხოოოოოოოოოოვ 😭",
+      "უეჭველი? 🥺",
+      "ფლიზზზზზზზზზზ ",
+      "კიდევ ცადე 😼",
+      "არა !!!! 😈",
+      "ვერ გავუძლევვვ 💔",
+      "ბოლო შანსს გაძლევ ",
+      " გაფუჭდა  🤭"
+    ];
+
+    let noClicks = 0;
+    let noScale = 1;
+
+    function moveNoButton() {
+      // random position within the card area
+      const parent = noBtn.parentElement;
+      const maxX = parent.clientWidth - noBtn.offsetWidth;
+      const maxY = parent.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("click", () => {
+      noClicks++;
+
+      hint.textContent = messages[Math.min(noClicks - 1, messages.length - 1)];
+
+      // shrink NO, grow YES
+      noScale *= 0.85;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      const yesScale = 1 + noClicks * 0.12;
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      moveNoButton();
+
+      // after enough clicks, NO disappears
+      if (noClicks >= 8) {
+        noBtn.style.display = "none";
+        hint.textContent = "Okay okay… only YES exists now 😌";
+      }
+    });
+
+    // bonus: if mouse tries to hover NO, it runs away
+    noBtn.addEventListener("mouseenter", () => {
+      if (noClicks >= 2) moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      result.innerHTML = `<div class="success">ოპაა!!! 💍💞<br/>ბედნიერი ვარ 😭❤️</div>`;
+      hint.textContent = "";
+      noBtn.style.display = "none";
+      yesBtn.style.transform = "scale(1)";
+    });
+  </script>
+</body>
+</html>
